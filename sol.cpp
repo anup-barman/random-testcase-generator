@@ -1,7 +1,13 @@
 #include <bits/stdc++.h>
 using namespace std;
+#define ll long long
 
-int main() {
-  ios_base::sync_with_stdio(0), cin.tie(0);
-  // solution code here
+void solve() {
+  
+} 
+
+int32_t main() {
+  ios::sync_with_stdio(false);
+  cin.tie(nullptr);
+
 }

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Configuration
-NUM_TESTS=10          # Change this to the number of test cases you want
+NUM_TESTS=100          # Change this to the number of test cases you want
 GEN_FILE="gen.cpp"    # Name of your generator file
 SOL_FILE="sol.cpp"    # Name of your solution file
 TEST_DIR="random"     # Name of the output folder
@@ -29,6 +29,18 @@ for ((i=1; i<=NUM_TESTS; i++)); do
     echo "Created ${i}.in and ${i}.out"
 done
 
+# Clean up compiled binaries
 rm gen sol
 
-echo "All done!"
+echo "Zipping the '$TEST_DIR' folder..."
+zip -r "${TEST_DIR}.zip" "$TEST_DIR" > /dev/null
+
+if [ $? -ne 0 ]; then
+    echo "Error: Failed to create the zip file. Make sure 'zip' is installed."
+    exit 1
+fi
+
+# Optional: Uncomment the next line if you want to delete the unzipped folder after zipping
+# rm -r "$TEST_DIR"
+
+echo "All done! Your test cases are archived in ${TEST_DIR}.zip"
